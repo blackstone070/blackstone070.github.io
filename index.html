@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Devesh Joshi</title>
-<meta name="claude:search" content="Personal portfolio website of Devesh Joshi, an ECE student who builds backend, quant and data projects. Visitors adjust a live Black-Scholes option chart, filter all projects, and read experience, certificates and coding profile. All-black trading theme with green, orange and blue accents, a photo, a rotating 3D gamma surface, a Monte Carlo simulation and an order book to trade against. A price line across the top fills in as you scroll. Also known as a developer portfolio, resume site or personal homepage.">
 <meta name="description" content="Devesh Joshi builds backend systems, trading tools and data pipelines. Final-year ECE, NIT Patna. Open to internships and full-time roles.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -108,7 +107,15 @@ figure{margin:0}figcaption{font-size:14px;color:#a1a8a5;margin-top:12px}
 <div class="lk"><a href="https://taskrelay-g5mi.onrender.com">Open the dashboard</a><a href="https://github.com/blackstone070/taskrelay">View code</a></div></div>
 <ol class="steps" aria-label="How a job survives a crash"><li><b>A worker claims the job</b>A row lock stops two workers from taking the same one.</li><li><b>It holds a 30-second lease</b>A heartbeat keeps renewing it while the job runs.</li><li><b>The worker crashes</b>The heartbeat stops and the lease runs out.</li><li><b>Another worker takes over</b>The old worker can no longer overwrite the result.</li></ol>
 </article>
-<p style="margin-top:26px;font-size:14px;color:var(--mut)">Both demos run on free servers, so the first visit can take about a minute. The TaskRelay dashboard needs an API key.</p>
+<article class="case">
+<div><h3>Limit Order Book Engine</h3>
+<p>A C++ matching engine that fills orders at the best price first, then in the order they arrived. It sends every trade out as a 16-byte packet over UDP.</p>
+<p>The dashboard shows the order book, market depth and trades as they happen, and you can place your own orders. The online demo runs a simulated market in your browser.</p>
+<p class="tech">C++, Python, UDP</p>
+<div class="lk"><a href="https://blackstone070.github.io/HFT-Order-Book-Engine/">Open the dashboard</a><a href="https://github.com/blackstone070/HFT-Order-Book-Engine">View code</a></div></div>
+<svg viewBox="0 0 480 200" width="100%" role="img" aria-label="Example depth chart: waiting buy orders build up below the current price and sell orders above it"><path d="M240 170V163H216V152H192V143H168V125H144V111H120V90H96V74H72V54H48V39H24V20H0V170Z" fill="#3987e5" fill-opacity=".28" stroke="#3987e5" stroke-width="2"/><path d="M240 170V164H264V152H288V138H312V128H336V109H360V94H384V72H408V58H432V40H456V27H480V170Z" fill="#e66767" fill-opacity=".28" stroke="#e66767" stroke-width="2"/><path d="M240 12V170" stroke="#ff9f43" stroke-width="2" stroke-dasharray="4 5"/><g font-size="14" fill="#a1a8a5"><text x="0" y="192">Buy orders</text><text x="240" y="192" text-anchor="middle">Price</text><text x="480" y="192" text-anchor="end">Sell orders</text></g></svg>
+</article>
+<p style="margin-top:26px;font-size:14px;color:var(--mut)">The Payments Ledger and TaskRelay demos run on free servers, so the first visit can take about a minute. The TaskRelay dashboard needs an API key.</p>
 </div></section>
 
 <style>
@@ -142,7 +149,7 @@ figure{margin:0}figcaption{font-size:14px;color:#a1a8a5;margin-top:12px}
 <div><h3>Monte Carlo pricing</h3><p>Each line is one possible path for a stock over 180 days. Averaging 10,000 endings gives the option's price.</p>
 <svg id="mc" role="img" aria-label="Simulated stock price paths fanning out from 100"></svg>
 <div class="row"><button type="button" id="run">Run again</button><span>Simulated <b id="mcv"></b></span><span>Exact <b id="mce"></b></span></div></div>
-<div><h3>Order book matching</h3><p>Sellers in red, buyers in green. Send an order and it fills at the best price first, then the next.</p>
+<div><h3>Order book matching</h3><p>Sellers in red, buyers in green. Send an order and it fills at the best price first, then the next. <a href="https://blackstone070.github.io/HFT-Order-Book-Engine/">Open the full dashboard</a></p>
 <div class="book" id="book" aria-label="Order book"></div>
 <div class="row"><button type="button" id="buy">Buy 50</button><button type="button" id="sell" class="s">Sell 50</button><span id="fill" role="status">Price, then quantity, on each row</span></div></div>
 </div>
@@ -225,7 +232,7 @@ const G='https://github.com/blackstone070/';
 const P=[
 ['Payments Ledger','payments-ledger','Backend','Double-entry ledger for Stripe test payments, with safe retries and a job that checks it against Stripe.','Go, PostgreSQL','https://payments-ledger-demo.onrender.com'],
 ['TaskRelay','taskrelay','Backend','Distributed job scheduler whose workers recover each other\'s jobs after a crash.','Java, Spring Boot, PostgreSQL','https://taskrelay-g5mi.onrender.com'],
-['Limit Order Book Engine','HFT-Order-Book-Engine','Quant','Matches orders by price and then time, and streams trades as 16-byte packets to a live depth chart.','C++, Python, UDP'],
+['Limit Order Book Engine','HFT-Order-Book-Engine','Quant','Matches orders by price and then time, and streams trades as 16-byte packets to a live web dashboard.','C++, Python, UDP','https://blackstone070.github.io/HFT-Order-Book-Engine/'],
 ['Black-Scholes Options Pricer','BSM_OPTION_PRICING_MODEL','Quant','Prices live option chains, solves implied volatility, and charts Greeks, skew and the volatility surface.','Python, SciPy, Streamlit','https://bsmpricingmodel.streamlit.app'],
 ['Option Pricing: Three Models','Option-Pricing','Quant','Compares Black-Scholes, a binomial tree and Monte Carlo. The tree lands within 0.003 of the exact price.','Python, NumPy, Streamlit'],
 ['QuantOpenEnv','QuantOpenEnv','Quant','A trading environment that scores AI agents on 2008, 2017 and 2020 market data. Built for the Meta and Scaler OpenEnv competition.','Python, FastAPI, Docker'],
