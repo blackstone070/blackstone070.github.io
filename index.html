@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Devesh Joshi</title>
+<meta name="claude:search" content="Personal portfolio website of Devesh Joshi, an ECE student who builds backend, quant and data projects. Visitors adjust a live Black-Scholes option chart, filter all projects, and read experience, certificates and coding profile. All-black trading theme with green, orange and blue accents, a photo, a rotating 3D gamma surface, a Monte Carlo simulation and an order book to trade against. A price line across the top fills in as you scroll. Also known as a developer portfolio, resume site or personal homepage.">
+<meta name="description" content="Devesh Joshi builds backend systems, trading tools and data pipelines. Final-year ECE, NIT Patna. Open to internships and full-time roles.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f2f4f3;--mut:#a1a8a5;--line:#2a2d2c;--deep:#000;--lime:#5fd38a;--link:#5fd38a;--soft:#101211;--veil:#101211;--coral:#ff6f59;--or:#ff9f43;--bl:#5ab0ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+html{background:#000}body{margin:0;background:none;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.015em}h3{font-size:21px;font-weight:700}
+p{margin:0;max-width:66ch}a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+h2::after{content:"";display:block;width:64px;height:3px;background:var(--or);margin-top:16px;border-radius:2px;transform-origin:left}#contact h2::after{display:none}
+</style>
+</head>
+<body>
+<style>#tape{position:fixed;inset:0 0 auto;width:100%;height:34px;z-index:5;pointer-events:none;background:linear-gradient(#000 45%,transparent)}</style>
+<svg id="tape" aria-hidden="true" preserveAspectRatio="none"></svg>
+
+<style>
+.top{border-bottom:1px solid var(--line);color:#fff;padding-top:20px;padding-bottom:clamp(32px,4vw,56px)}
+.top a{color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;padding:14px 0;margin-bottom:clamp(20px,4vw,52px);border-bottom:1px solid #2a2d2c}
+nav a{text-decoration:none;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
+.hero{display:grid;gap:36px clamp(28px,5vw,72px);align-items:center}
+.who img{width:clamp(128px,17vw,190px);height:auto;aspect-ratio:1;border-radius:50%;display:block;margin-bottom:24px}
+.who h1{font-size:clamp(40px,6vw,60px);font-weight:700;letter-spacing:-.025em}
+.who p{font-size:18px;margin-top:16px;color:#d3d8d5;max-width:44ch}
+.who .st{color:var(--lime);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btns a{min-height:46px;padding:0 20px;border-radius:6px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none;border:1.5px solid #4a504d}
+.btns a:first-child{background:var(--lime);border-color:var(--lime);color:#00210f}.btns a:hover{border-color:#fff}
+figure{margin:0}figcaption{font-size:14px;color:#a1a8a5;margin-top:12px}
+#plot{width:100%;height:clamp(250px,34vw,370px);display:block}
+#plot text{font:500 13px Inter,sans-serif;fill:#a1a8a5}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;margin-top:8px}
+.ctl label{font-size:14px;color:#d3d8d5;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.ctl output{font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.ctl input{width:100%;height:44px;margin:0;accent-color:var(--lime);cursor:pointer}
+#surf{width:100%;height:clamp(300px,42vw,500px);display:block;cursor:grab;touch-action:pan-y}#surf:active{cursor:grabbing}
+.pk{font-size:14px;color:#a1a8a5;align-self:center}.pk b{font:700 24px "Inter Tight",sans-serif;color:#fff;margin-left:8px}
+.pay{display:grid;gap:12px clamp(32px,5vw,72px);margin-top:36px;padding-bottom:44px;border-bottom:1px solid var(--line)}
+@media(min-width:880px){.pay{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center}}
+.val{display:flex;flex-wrap:wrap;gap:4px 30px;padding-top:12px;border-top:1px solid #2a2d2c;font-size:14px;color:#a1a8a5}
+.val b{font:700 24px "Inter Tight",sans-serif;color:#fff;margin-left:6px;font-variant-numeric:tabular-nums}
+@media(min-width:880px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+</style>
+<header class="band top"><div class="in">
+<nav aria-label="Main"><a href="#work">Featured work</a><a href="#lab">Try the models</a><a href="#projects">All projects</a><a href="#path">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<div class="hero">
+<div class="who">
+<img src="data:image/webp;base64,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" alt="Portrait of Devesh Joshi" width="264" height="264">
+<h1>Devesh Joshi</h1>
+<p>I build backend systems, trading tools and data pipelines. Final-year ECE student at NIT Patna.</p>
+<p class="st">Open to internships and full-time roles</p>
+<div class="btns"><a href="#work">See my work</a><a href="https://github.com/blackstone070">GitHub</a><a href="https://www.linkedin.com/in/devesh-joshi-374478266gavi/">LinkedIn</a></div>
+</div>
+<figure>
+<canvas id="surf" tabindex="0" role="img" aria-label="Rotating 3D surface of option gamma by stock price and days to expiry, with a tall peak near the strike just before expiry"></canvas>
+<div class="ctl one"><div><label for="gv">Volatility <output id="gvO">30%</output></label><input id="gv" type="range" min="20" max="60" value="30"></div><div class="pk">Peak gamma<b id="pk"></b></div></div>
+<figcaption>Gamma surface of an option with strike 100. The peak is where the hedge changes fastest: at the strike, just before expiry. Drag to turn it.</figcaption>
+</figure>
+</div></div></header>
+
+<main>
+<style>
+.case{display:grid;gap:22px clamp(28px,5vw,72px);padding-top:32px;margin-top:32px;border-top:1px solid var(--line)}
+.case h3{font-size:27px}.case p{margin-top:12px}.case .tech{color:var(--bl);font-size:15px}
+.lk{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}.lk a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.big{font:700 clamp(46px,7vw,76px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.big+p{margin:6px 0 22px;color:var(--mut)}
+.bar{transform-origin:left;display:flex;height:40px;border-radius:4px;overflow:hidden;gap:2px}.bar i{display:block}
+.key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px;font-size:14px;color:var(--mut)}.key b{display:block;color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
+.key span{border-top:4px solid var(--c);padding-top:8px}
+.steps{list-style:none;margin:0;padding:0 0 0 30px;display:grid;gap:10px;position:relative}
+.steps::before,.steps::after{content:"";position:absolute;left:8px;top:22px;bottom:22px;width:3px;border-radius:2px;background:var(--line)}
+.steps::after{background:var(--or);transform-origin:top;transform:scaleY(var(--p,1))}
+.steps li{position:relative}.steps li::before{content:"";position:absolute;z-index:1;left:-27px;top:19px;width:13px;height:13px;border-radius:50%;background:#000;border:3px solid var(--line);transition:border-color .2s,background .2s}
+.steps li.on::before{border-color:var(--or);background:var(--or)}
+.steps li{background:var(--soft);border-radius:6px;padding:14px 18px}.steps b{display:block}
+.steps li:nth-child(3){background:var(--coral);color:#2a0b05}
+@media(min-width:820px){.case{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}}
+</style>
+<section class="band" id="work"><div class="in">
+<h2>Systems that stay correct when things break</h2>
+<article class="case">
+<div><h3>Payments Ledger</h3>
+<p>A service that takes Stripe test payments, records every movement in an unchangeable double-entry ledger, and proves that the ledger agrees with Stripe.</p>
+<p>I tested it by sending events out of order, adding duplicates, and killing database connections in the middle of a commit.</p>
+<p class="tech">Go, PostgreSQL, Stripe API</p>
+<div class="lk"><a href="https://payments-ledger-demo.onrender.com">Try the live demo</a><a href="https://github.com/blackstone070/payments-ledger">View code</a></div></div>
+<div><div class="big">0 lost</div><p>and 0 counted twice, across 27,313 webhook deliveries</p>
+<div class="bar" aria-hidden="true"><i style="width:73.2%;background:#2f9e5c"></i><i style="width:22%;background:#5ab0ff"></i><i style="width:4.8%;background:#ff6f59"></i></div>
+<div class="key"><span style="--c:#2f9e5c"><b>20,000</b>unique events</span><span style="--c:#5ab0ff"><b>6,000</b>duplicates ignored</span><span style="--c:#ff6f59"><b>1,313</b>crashes recovered</span></div></div>
+</article>
+<article class="case">
+<div><h3>TaskRelay</h3>
+<p>A distributed job scheduler for one-time and cron jobs. Several identical workers share the work through PostgreSQL row locks, with no Kafka, Redis or Kubernetes.</p>
+<p>It comes with a REST API, a dashboard, metrics, and retries that wait longer each time.</p>
+<p class="tech">Java 21, Spring Boot, PostgreSQL, Docker, GitHub Actions</p>
+<div class="lk"><a href="https://taskrelay-g5mi.onrender.com">Open the dashboard</a><a href="https://github.com/blackstone070/taskrelay">View code</a></div></div>
+<ol class="steps" aria-label="How a job survives a crash"><li><b>A worker claims the job</b>A row lock stops two workers from taking the same one.</li><li><b>It holds a 30-second lease</b>A heartbeat keeps renewing it while the job runs.</li><li><b>The worker crashes</b>The heartbeat stops and the lease runs out.</li><li><b>Another worker takes over</b>The old worker can no longer overwrite the result.</li></ol>
+</article>
+<p style="margin-top:26px;font-size:14px;color:var(--mut)">Both demos run on free servers, so the first visit can take about a minute. The TaskRelay dashboard needs an API key.</p>
+</div></section>
+
+<style>
+.lab{display:grid;gap:48px clamp(32px,5vw,72px);margin-top:36px}
+.lab h3{font-size:24px}.lab p{margin-top:8px;color:var(--mut);font-size:15px}
+#mc{width:100%;height:300px;display:block;margin-top:18px}#mc text{font:500 13px Inter,sans-serif;fill:#a1a8a5}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+.row button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--lime);background:#000;color:var(--lime);cursor:pointer}
+.row button:hover{background:var(--lime);color:#00210f}.row button.s{border-color:var(--coral);color:var(--coral)}.row button.s:hover{background:var(--coral);color:#2a0b05}
+.row span{font-size:15px;color:#d3d8d5}.row b{color:#fff;font-variant-numeric:tabular-nums}
+.book{margin-top:18px;height:300px;display:grid;grid-template-rows:repeat(10,1fr);gap:2px;font-variant-numeric:tabular-nums;font-size:15px}
+.book div{position:relative;display:flex;justify-content:space-between;align-items:center;padding:0 12px}
+.book i{position:absolute;inset:0 auto 0 0;border-radius:3px;transition:width .3s}.book span{position:relative}
+.book .a i{background:#5c251d}.book .b i{background:#1a4f30}
+.book .a:nth-child(5){margin-bottom:3px}
+@media(min-width:820px){.lab{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="lab" style="border-top:1px solid var(--line)"><div class="in">
+<h2>Try the quant models</h2>
+<div class="pay"><div><h3 style="font-size:24px">Black-Scholes pricing</h3><p style="margin-top:8px;color:var(--mut);font-size:15px">Move the sliders to price a call option live. More volatility or more time makes it worth more.</p></div>
+<figure>
+<svg id="plot" role="img" aria-label="Chart of a call option's Black-Scholes value against the stock price, with its value at expiry"></svg>
+<div class="ctl">
+<div><label for="vol">Volatility <output id="volO">30%</output></label><input id="vol" type="range" min="5" max="80" value="30"></div>
+<div><label for="days">Days to expiry <output id="daysO">180</output></label><input id="days" type="range" min="1" max="365" value="180"></div>
+</div>
+<div class="val"><span>Call value<b id="call"></b></span><span>Delta<b id="delta"></b></span><span>Vega<b id="vega"></b></span></div>
+<figcaption>Stock 100, strike 100, 5% interest rate. It uses the same Black-Scholes model as my <a href="https://github.com/blackstone070/BSM_OPTION_PRICING_MODEL">options pricer</a>.</figcaption>
+</figure></div>
+<div class="lab">
+<div><h3>Monte Carlo pricing</h3><p>Each line is one possible path for a stock over 180 days. Averaging 10,000 endings gives the option's price.</p>
+<svg id="mc" role="img" aria-label="Simulated stock price paths fanning out from 100"></svg>
+<div class="row"><button type="button" id="run">Run again</button><span>Simulated <b id="mcv"></b></span><span>Exact <b id="mce"></b></span></div></div>
+<div><h3>Order book matching</h3><p>Sellers in red, buyers in green. Send an order and it fills at the best price first, then the next.</p>
+<div class="book" id="book" aria-label="Order book"></div>
+<div class="row"><button type="button" id="buy">Buy 50</button><button type="button" id="sell" class="s">Sell 50</button><span id="fill" role="status">Price, then quantity, on each row</span></div></div>
+</div>
+<p style="margin-top:26px;font-size:14px;color:var(--mut)">Simulated prices, not market data. See the code for <a href="https://github.com/blackstone070/Option-Pricing">the pricing models</a> and <a href="https://github.com/blackstone070/HFT-Order-Book-Engine">the order book</a>.</p>
+</div></section>
+
+<style>
+#projects{background:var(--veil)}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+.fil button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--link);background:none;color:var(--link);cursor:pointer}
+.fil button[aria-pressed=true]{background:var(--link);color:var(--bg)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;gap:4px 36px;padding:22px 0;border-bottom:1px solid #2a2d2c}
+.list h3 a{color:inherit;text-decoration-thickness:1px}.list .t{font-size:14px;color:var(--bl)}
+.list .more{font-size:15px;font-weight:600}
+@media(min-width:780px){.list li{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+</style>
+<section class="band" id="projects"><div class="in">
+<h2>All projects</h2>
+<div class="fil" id="fil" role="group" aria-label="Filter projects"></div>
+<ul class="list" id="list"></ul>
+</div></section>
+
+<style>
+.two{display:grid;gap:52px clamp(32px,6vw,84px)}
+.tl{list-style:none;margin:26px 0 0;padding:0}.tl li{padding:20px 0;border-top:1px solid var(--line)}
+.tl .d{font-size:14px;color:var(--bl)}.tl p{margin-top:8px}.tl .o{font-weight:500}
+.ct li{display:flex;justify-content:space-between;gap:16px;padding:14px 0}.ct span{font-size:14px;color:var(--mut);flex:none;max-width:45%;text-align:right}.ct .k{font-weight:700}
+@media(min-width:820px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="path"><div class="in two">
+<div><h2>Experience and education</h2><ul class="tl">
+<li><h3>Research Intern</h3><div class="o">VNIT Nagpur</div><div class="d">May to July 2025</div><p>Worked on equity trading with reinforcement learning (GRU, DQN and DDQN), portfolio optimization and technical indicators.</p></li>
+<li><h3>BTech, Electronics and Communication</h3><div class="o">National Institute of Technology, Patna</div><div class="d">2023 to 2027</div></li>
+<li><h3>Amazon ML Summer School</h3><div class="d">Selected for the 2026 cohort</div></li>
+</ul></div>
+<div><h2>Certificates</h2><ul class="tl ct">
+<li><b class="k">Series VIII Equity Derivatives</b><span>NISM, July 2026</span></li>
+<li><b>Object-Oriented Programming</b><span>University of London, 2025</span></li>
+<li><b>Supervised Machine Learning</b><span>Stanford Online, 2025</span></li>
+<li><b>Data Structures and Algorithms</b><span>UC San Diego, 2025</span></li>
+<li><b>Deep Learning for Developers</b><span>Infosys, 2025</span></li>
+<li><b>Programming with PL/SQL</b><span>HackerRank, 2024</span></li>
+<li><b>Statistics</b><span>Coursera</span></li>
+</ul></div>
+</div></section>
+
+<style>
+#skills{background:var(--veil);color:#fff}#skills a{color:var(--lime)}
+.lc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px;margin:28px 0 14px}
+.lc div{border-top:2px solid var(--or);padding-top:14px;color:#d3d8d5}.lc b{display:block;font:700 clamp(40px,5.4vw,58px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;color:#fff}
+dl{display:grid;gap:0 32px;margin:26px 0 0}dt{font-weight:700;padding-top:16px;border-top:1px solid #2a2d2c}dd{margin:0;padding-bottom:16px;color:#d3d8d5}
+@media(min-width:700px){dl{grid-template-columns:200px minmax(0,1fr)}dd{padding-top:16px;border-top:1px solid #2a2d2c}}
+</style>
+<section class="band" id="skills"><div class="in">
+<h2>LeetCode Knight, 608 problems solved</h2>
+<div class="lc"><div><b>1,784</b>contest rating</div><div><b>Top 9.21%</b>in contests</div><div><b>71</b>hard problems solved</div></div>
+<p style="font-size:14px;color:#a1a8a5">As of December 2026. See <a href="https://leetcode.com/u/blackrock07/">LeetCode</a> and <a href="https://codeforces.com/profile/deveshj070">Codeforces</a>.</p>
+<h2 style="margin-top:clamp(44px,6vw,72px)">Skills</h2>
+<dl><dt>Languages</dt><dd>Java, C++, Python, SQL</dd><dt>Backend</dt><dd>Spring Boot, FastAPI, PostgreSQL, Redis, Docker, GitHub Actions</dd><dt>Quant</dt><dd>Option pricing, Greeks, implied volatility, order books, portfolio optimization</dd><dt>Data and ML</dt><dd>pandas, NumPy, SciPy, OpenCV, YOLO, Streamlit, Power BI</dd><dt>Hardware</dt><dd>Verilog, SystemVerilog, OpenLane</dd></dl>
+</div></section>
+
+<style>
+#contact h2{font-size:clamp(32px,5vw,52px)}#contact p{margin-top:16px;font-size:18px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 28px;margin-top:30px}
+.out a{text-decoration:none;color:var(--ink);padding:18px 0;border-top:2px solid var(--or);font-weight:700;font-size:19px}.out a:hover{color:var(--link)}.out small{display:block;font:400 14px Inter,sans-serif;color:var(--mut);overflow-wrap:anywhere}
+footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+</style>
+<section class="band" id="contact"><div class="in">
+<h2>Hiring for backend, quant or data?</h2>
+<p>I'm based in Nagpur, India, and open to internships and full-time roles. LinkedIn is the best way to reach me.</p>
+<div class="out"><a href="https://www.linkedin.com/in/devesh-joshi-374478266gavi/">LinkedIn<small>Message me here</small></a><a href="https://github.com/blackstone070">GitHub<small>blackstone070</small></a><a href="https://leetcode.com/u/blackrock07/">LeetCode<small>blackrock07</small></a><a href="https://x.com/Blackrock070">X<small>@Blackrock070</small></a></div>
+</div></section>
+</main>
+<footer><div class="in">Devesh Joshi, December 2026</div></footer>
+
+<script>
+{
+const G='https://github.com/blackstone070/';
+const P=[
+['Payments Ledger','payments-ledger','Backend','Double-entry ledger for Stripe test payments, with safe retries and a job that checks it against Stripe.','Go, PostgreSQL','https://payments-ledger-demo.onrender.com'],
+['TaskRelay','taskrelay','Backend','Distributed job scheduler whose workers recover each other\'s jobs after a crash.','Java, Spring Boot, PostgreSQL','https://taskrelay-g5mi.onrender.com'],
+['Limit Order Book Engine','HFT-Order-Book-Engine','Quant','Matches orders by price and then time, and streams trades as 16-byte packets to a live depth chart.','C++, Python, UDP'],
+['Black-Scholes Options Pricer','BSM_OPTION_PRICING_MODEL','Quant','Prices live option chains, solves implied volatility, and charts Greeks, skew and the volatility surface.','Python, SciPy, Streamlit','https://bsmpricingmodel.streamlit.app'],
+['Option Pricing: Three Models','Option-Pricing','Quant','Compares Black-Scholes, a binomial tree and Monte Carlo. The tree lands within 0.003 of the exact price.','Python, NumPy, Streamlit'],
+['QuantOpenEnv','QuantOpenEnv','Quant','A trading environment that scores AI agents on 2008, 2017 and 2020 market data. Built for the Meta and Scaler OpenEnv competition.','Python, FastAPI, Docker'],
+['Crypto Exchange Simulator','Crypto-Trading-Platform','Quant','Command-line exchange that replays order data, matches bids and asks, and tracks a wallet.','C++'],
+['Vehicle Traffic Analytics','vehicle-traffic-analytics','Data','Tracks vehicles in fixed-camera video, estimates their speed and counts traffic flow.','Python, YOLO, ByteTrack, OpenCV'],
+['E-Commerce Funnel and Retention','ecommerce-operations-analytics-pipeline','Data','Funnel, cohort and delivery analysis of more than 100,000 Olist orders.','SQL, PostgreSQL, Python, Power BI'],
+['Credit Risk Analysis','Credit-Risk-Analysis','Data','Predicts customer risk weighting. Found a leaking feature, then raised R² from about 0.27 to 0.61 without it.','Python, scikit-learn'],
+['Digital Financial Inclusion Index','india-digital-financial-inclusion-index','Data','A method for ranking Indian states on digital finance. Its input figures have not been verified, so treat the ranks as a demonstration.','Python, JavaScript','https://blackstone070.github.io/india-digital-financial-inclusion-index/'],
+['Short.ly URL Shortener','Shortly-url-shortener-microservices-','Backend','Small services working together: a C++ encoder, a FastAPI manager, a Redis cache and a PostgreSQL store.','C++, FastAPI, Redis, Docker'],
+['Support Ticket System','ticket-system','Backend','Help desk with separate permissions for customers, agents and admins, plus comments and search.','ASP.NET Core, React, SQLite'],
+['Distributed Notification System','Distributed-Notification-System','Backend','In progress. The plan is queued email and webhook delivery; the base setup is running so far.','FastAPI, PostgreSQL, Redis'],
+['RISC-V Processor','single-cycle-RISCV-processor','Hardware','32-bit single-cycle processor taken from code to chip layout on the open 130 nm process, at up to 95.5 MHz.','Verilog, OpenLane'],
+['Silicon Photonics Controller','Silicon_Optics_Controller','Hardware','Keeps a photonic modulator tuned by finding the heater power that gives peak light. Team project.','SystemVerilog, Python']
+];
+const list=document.getElementById('list'),fil=document.getElementById('fil');
+const show=c=>{
+ list.innerHTML=P.filter(p=>c==='All'||p[2]===c).map(p=>`<li><div><h3><a href="${G+p[1]}">${p[0]}</a></h3><div class="t">${p[4]}</div></div><div><p>${p[3]}</p>${p[5]?`<a class="more" href="${p[5]}">Live version</a>`:''}</div></li>`).join('');
+ fil.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));
+};
+fil.innerHTML=['All','Backend','Quant','Data','Hardware'].map(c=>`<button type="button" id="f-${c}" data-c="${c}">${c} (${c==='All'?P.length:P.filter(p=>p[2]===c).length})</button>`).join('');
+fil.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.c)});
+show('All');
+
+const $=i=>document.getElementById(i),K=100,R=.05;
+const pdf=x=>Math.exp(-(x*x)/2)/Math.sqrt(2*Math.PI);
+const cdf=x=>{const t=1/(1+.2316419*Math.abs(x)),y=1-pdf(x)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return x<0?1-y:y};
+const bs=(S,v,T)=>{const q=v*Math.sqrt(T),a=(Math.log(S/K)+(R+v*v/2)*T)/q;return{c:S*cdf(a)-K*Math.exp(-R*T)*cdf(a-q),d:cdf(a),g:S*pdf(a)*Math.sqrt(T)/100}};
+const svg=$('plot');
+const draw=()=>{
+ const v=$('vol').value/100,n=+$('days').value,T=n/365,W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ const l=34,r=12,t=16,b=44,x=s=>l+(s-50)/100*(W-l-r),y=c=>H-b-c/60*(H-t-b);
+ let c='',e='';
+ for(let s=50;s<=150;s++){const p=(s===50?'M':'L')+x(s).toFixed(1)+' ';c+=p+y(bs(s,v,T).c).toFixed(1);e+=p+y(Math.max(s-K,0)).toFixed(1)}
+ const o=bs(100,v,T);
+ const back=[];for(let s=150;s>=50;s--)back.push('L'+x(s).toFixed(1)+' '+y(Math.max(s-K,0)).toFixed(1));
+ svg.innerHTML=[0,20,40,60].map(k=>`<path d="M${l} ${y(k)}H${W-r}" stroke="#2a2d2c"/><text x="${l-8}" y="${y(k)+4}" text-anchor="end">${k}</text>`).join('')
+ +[50,75,100,125,150].map(k=>`<text x="${x(k)}" y="${H-b+20}" text-anchor="${k===150?'end':k===50?'start':'middle'}">${k}</text>`).join('')
+ +`<text x="${W-r}" y="${H-5}" text-anchor="end">Stock price</text>`
+ +`<path d="${c+back.join('')}Z" fill="#ff9f43" opacity=".18"/><path d="${e}" fill="none" stroke="#5ab0ff" stroke-width="2" stroke-dasharray="5 5"/><path d="${c}" fill="none" stroke="#ff9f43" stroke-width="4" stroke-linejoin="round"/>`
+ +`<path d="M${x(100)} ${y(o.c)}V${y(0)}" stroke="#f2f4f3" stroke-width="2"/><circle cx="${x(100)}" cy="${y(o.c)}" r="7" fill="#f2f4f3"/>`
+ +`<text x="${l+10}" y="${t+22}" style="fill:#ff9f43;font-weight:600">Value today</text><text x="${l+10}" y="${t+42}" style="fill:#5ab0ff">Dashed: value at expiry</text>`;
+ $('volO').textContent=$('vol').value+'%';$('daysO').textContent=n;
+ $('call').textContent=o.c.toFixed(2);$('delta').textContent=o.d.toFixed(2);$('vega').textContent=o.g.toFixed(2);
+};
+['vol','days'].forEach(i=>$(i).addEventListener('input',draw));
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+
+const nrm=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+const mc=$('mc'),V=.3,TT=180/365,N=60;let paths=[];
+const sim=()=>{
+ const h=TT/N,mu=(R-V*V/2)*h,sg=V*Math.sqrt(h);
+ paths=Array.from({length:46},()=>{let s=100;return[100,...Array.from({length:N},()=>s*=Math.exp(mu+sg*nrm()))]});
+ let sum=0;for(let i=0;i<10000;i++)sum+=Math.max(100*Math.exp((R-V*V/2)*TT+V*Math.sqrt(TT)*nrm())-K,0);
+ $('mcv').textContent=(sum/10000*Math.exp(-R*TT)).toFixed(2);$('mce').textContent=bs(100,V,TT).c.toFixed(2);fan();
+};
+const fan=()=>{
+ const W=mc.clientWidth,H=mc.clientHeight;if(!W)return;
+ const x=i=>34+i/N*(W-40),y=s=>H-26-(Math.min(Math.max(s,40),200)-40)/160*(H-36);
+ mc.innerHTML=[50,100,150,200].map(k=>`<path d="M34 ${y(k)}H${W-6}" stroke="${k===100?'#ff9f43':'#2a2d2c'}" ${k===100?'stroke-dasharray="5 5"':''}/><text x="26" y="${y(k)+4}" text-anchor="end">${k}</text>`).join('')
+ +paths.map(p=>`<path d="${p.map((s,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(s).toFixed(1)).join('')}" fill="none" stroke="${p[N]>K?'#5fd38a':'#ff6f59'}" stroke-width="1.3" opacity=".6"/>`).join('')
+ +`<text x="34" y="${H-4}">Today</text><text x="${W-6}" y="${H-4}" text-anchor="end">180 days</text>`;
+};
+$('run').addEventListener('click',sim);sim();
+const rf=new ResizeObserver(fan);rf.observe(mc);
+
+const asks=[[101,30],[102,55],[103,40],[104,75],[105,90]],bids=[[100,35],[99,50],[98,65],[97,45],[96,80]];
+const book=()=>{const w=q=>Math.min(q,100);
+ $('book').innerHTML=[...asks].reverse().map(l=>['a',l]).concat(bids.map(l=>['b',l])).map(([c,l])=>`<div class="${c}"><i style="width:${w(l[1])}%"></i><span>${l[0]}</span><span>${l[1]}</span></div>`).join('')};
+const send=(side,far,step,word)=>{
+ let q=50;const got=[];
+ while(q>0){const l=side[0],n=Math.min(q,l[1]);got.push(n+' at '+l[0]);l[1]-=n;q-=n;if(!l[1]){side.shift();side.push([side[side.length-1][0]+step,30+Math.floor(Math.random()*60)])}}
+ while(far[0][0]!==side[0][0]-step){far.unshift([far[0][0]+step,20+Math.floor(Math.random()*50)]);far.pop()}
+ $('fill').textContent=word+' '+got.join(', ');book();
+};
+$('buy').addEventListener('click',()=>send(asks,bids,1,'Bought'));
+$('sell').addEventListener('click',()=>send(bids,asks,-1,'Sold'));
+book();
+
+const cv=$('surf'),g=cv.getContext('2d'),NX=44,NY=26,TOP=.121;
+const slow=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let ang=-.62,tilt=.5,held=null,seen=true,Z=[];
+const mesh=()=>{
+ const v=$('gv').value/100;let mx=0;Z=[];
+ for(let j=0;j<=NY;j++){const T=(10+j/NY*170)/365,row=[];for(let i=0;i<=NX;i++){const S=60+i/NX*80,q=v*Math.sqrt(T),d=(Math.log(S/K)+(R+v*v/2)*T)/q,z=pdf(d)/(S*q);mx=Math.max(mx,z);row.push(z)}Z.push(row)}
+ $('gvO').textContent=$('gv').value+'%';$('pk').textContent=mx.toFixed(3);
+};
+const mix=(a,b,k)=>a.map((c,i)=>Math.round(c+(b[i]-c)*k));
+const tone=h=>{const c=h<.3?mix([16,38,78],[36,104,150],h/.3):h<.6?mix([36,104,150],[70,190,125],(h-.3)/.3):h<.85?mix([70,190,125],[255,159,67],(h-.6)/.25):mix([255,159,67],[255,226,178],Math.min((h-.85)/.15,1));return'rgb('+c+')'};
+const paint=()=>{
+ const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+ const z=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(W*z)||cv.height!==Math.round(H*z)){cv.width=Math.round(W*z);cv.height=Math.round(H*z)}
+ g.setTransform(z,0,0,z,0,0);g.clearRect(0,0,W,H);
+ const ca=Math.cos(ang),sa=Math.sin(ang),ct=Math.cos(tilt),st=Math.sin(tilt),k=Math.min(W*.53,H*.8);
+ const pr=(x,y,h)=>{const a=x*ca-y*sa,b=x*sa+y*ca,f=3.4/(3.4+b*ct-h*st);return[W/2+a*k*f,H*.55+(b*-st-h*ct)*k*f,b]};
+ const at=(i,j)=>pr((i/NX-.5)*1.25,(j/NY-.5)*1.05,Z[j][i]/TOP*.78);
+ const pt=Z.map((o,j)=>o.map((_,i)=>at(i,j))),qs=[];
+ for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const a=pt[j][i],b=pt[j][i+1],c=pt[j+1][i+1],d=pt[j+1][i];qs.push([a[2]+b[2]+c[2]+d[2],a,b,c,d,(Z[j][i]+Z[j+1][i+1])/2/.08])}
+ qs.sort((a,b)=>b[0]-a[0]);g.lineWidth=.7;g.strokeStyle='rgba(0,0,0,.42)';
+ for(const q of qs){g.beginPath();g.moveTo(q[1][0],q[1][1]);for(let n=2;n<5;n++)g.lineTo(q[n][0],q[n][1]);g.closePath();g.fillStyle=tone(Math.min(q[5],1));g.fill();g.stroke()}
+ g.font='500 13px Inter,sans-serif';g.fillStyle='#a1a8a5';g.textAlign='center';
+ const fy=ca>0?-.7:.7,fx=sa>0?-.84:.84,put=(s,x,y)=>{const o=pr(x,y,0);g.fillText(s,Math.min(Math.max(o[0],46),W-46),Math.min(o[1]+8,H-6))};
+ put('Stock 60',-.6,fy);put('100',0,fy);put('140',.6,fy);put('10 days',fx,-.45);put('180 days',fx,.45);
+};
+$('gv').addEventListener('input',()=>{mesh();paint()});
+cv.addEventListener('pointerdown',e=>{held=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!held)return;ang-=(e.clientX-held[0])*.008;tilt=Math.min(1.1,Math.max(.2,tilt+(e.clientY-held[1])*.005));held=[e.clientX,e.clientY];paint()});
+['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>held=null));
+cv.addEventListener('keydown',e=>{const s={ArrowLeft:.12,ArrowRight:-.12}[e.key];if(s){ang+=s;paint();e.preventDefault()}});
+const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(cv);
+const rs=new ResizeObserver(paint);rs.observe(cv);mesh();paint();
+let last=0;const spin=n=>{if(seen&&!held&&n-last>32){ang-=.0028;last=n;paint()}requestAnimationFrame(spin)};if(!slow)requestAnimationFrame(spin);
+
+const tape=$('tape'),stepsEl=document.querySelector('.steps'),li=[...stepsEl.children];
+let sd=5;const rn=()=>(sd=sd*16807%2147483647)/2147483647,TP=[];{let y=.8;for(let i=0;i<=90;i++){TP.push(y);y=Math.min(.92,Math.max(.12,y-.0075+(rn()-.5)*.2))}}
+let was=scrollY,busy=false;
+const onScroll=()=>{
+ busy=false;const W=innerWidth,H=34,top=scrollY,full=document.documentElement.scrollHeight-innerHeight,f=full>0?Math.min(1,Math.max(0,top/full)):0;
+ const at=f*90,n=Math.floor(at),yy=k=>4+TP[k]*24,px=k=>k/90*W,ex=px(at),ey=n<90?yy(n)+(yy(n+1)-yy(n))*(at-n):yy(90);
+ tape.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ tape.innerHTML=`<path d="${TP.map((_,k)=>(k?'L':'M')+px(k).toFixed(1)+' '+yy(k).toFixed(1)).join('')}" fill="none" stroke="#2a2d2c" stroke-width="1.5"/><path d="${TP.slice(0,n+1).map((_,k)=>(k?'L':'M')+px(k).toFixed(1)+' '+yy(k).toFixed(1)).join('')}L${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="#ff9f43" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${Math.min(Math.max(ex,5),W-5)}" cy="${ey}" r="4.5" fill="#5ab0ff"/>`;
+ const b=stepsEl.getBoundingClientRect(),q=slow?1:Math.min(1,Math.max(0,(innerHeight*.72-b.top)/b.height));
+ stepsEl.style.setProperty('--p',q);li.forEach((e,k)=>e.classList.toggle('on',q>=k/(li.length-1)*.97));
+ if(!slow&&!held&&seen&&top!==was){ang+=(top-was)*.0016;paint()}was=top;
+};
+addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(onScroll)}},{passive:true});addEventListener('resize',onScroll);onScroll();
+
+const count=e=>{const s=e.textContent,m=s.match(/[\d,.]+/);if(!m)return;const v=+m[0].replace(/,/g,''),dp=(m[0].split('.')[1]||'').length,t0=performance.now();
+ const go=n=>{const k=Math.min(1,(n-t0)/1100),z=1-(1-k)**3;e.textContent=k<1?s.replace(m[0],(v*z).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp})):s;if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)};
+const grow=(e,o='left')=>{e.style.transformOrigin=o;e.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.2,.7,.2,1)'})};
+const trace=()=>mc.querySelectorAll('path[opacity]').forEach((e,k)=>{const L=e.getTotalLength();e.animate([{strokeDasharray:L+' '+L,strokeDashoffset:L},{strokeDasharray:L+' '+L,strokeDashoffset:0}],{duration:1100+k*12,easing:'ease-out'})});
+const play=new Map([[document.querySelector('.bar'),e=>{grow(e);document.querySelectorAll('.key b').forEach(count)}],[mc,trace],[$('book'),e=>e.querySelectorAll('i').forEach(x=>grow(x))],[document.querySelector('.lc'),e=>e.querySelectorAll('b').forEach(count)]]);
+const iv=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){iv.unobserve(x.target);play.get(x.target)(x.target)}}),{threshold:.35});
+if(!slow){play.forEach((_,e)=>iv.observe(e));$('run').addEventListener('click',trace);document.querySelectorAll('h2').forEach(h=>{const o=new IntersectionObserver(l=>{if(l[0].isIntersecting){o.disconnect();h.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:700,easing:'ease-out',pseudoElement:'::after'})}},{threshold:.6});o.observe(h)})}
+}
+</script>
+</body>
+</html>
