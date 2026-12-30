@@ -110,7 +110,7 @@ figure{margin:0}figcaption{font-size:14px;color:#a1a8a5;margin-top:12px}
 <article class="case">
 <div><h3>Limit Order Book Engine</h3>
 <p>A C++ matching engine that fills orders at the best price first, then in the order they arrived. It sends every trade out as a 16-byte packet over UDP.</p>
-<p>The dashboard shows the order book, market depth and trades as they happen, and you can place your own orders. The online demo runs a simulated market in your browser.</p>
+<p>The dashboard shows the order book, market depth and trades as they happen, and you can place your own orders. The online demo runs the same C++ matching code in your browser, with simulated orders.</p>
 <p class="tech">C++, Python, UDP</p>
 <div class="lk"><a href="https://blackstone070.github.io/HFT-Order-Book-Engine/">Open the dashboard</a><a href="https://github.com/blackstone070/HFT-Order-Book-Engine">View code</a></div></div>
 <svg viewBox="0 0 480 200" width="100%" role="img" aria-label="Example depth chart: waiting buy orders build up below the current price and sell orders above it"><path d="M240 170V163H216V152H192V143H168V125H144V111H120V90H96V74H72V54H48V39H24V20H0V170Z" fill="#3987e5" fill-opacity=".28" stroke="#3987e5" stroke-width="2"/><path d="M240 170V164H264V152H288V138H312V128H336V109H360V94H384V72H408V58H432V40H456V27H480V170Z" fill="#e66767" fill-opacity=".28" stroke="#e66767" stroke-width="2"/><path d="M240 12V170" stroke="#ff9f43" stroke-width="2" stroke-dasharray="4 5"/><g font-size="14" fill="#a1a8a5"><text x="0" y="192">Buy orders</text><text x="240" y="192" text-anchor="middle">Price</text><text x="480" y="192" text-anchor="end">Sell orders</text></g></svg>
